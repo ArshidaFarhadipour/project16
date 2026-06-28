@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Website</title>
+<style>
+    @font-face{
+    font-family:yekan;
+    src:
+    url("1.ttf") format("truetype");
+}
+    @font-face {
+        font-family: IranSans;
+        src: url(Iranian\ Sans.ttf) format ("truetype")
+    }
+    @font-face {
+        font-family: "Byekanbold";
+        src: url("12.ttf") format("truetype");
+
+    }
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: yekan;
+    min-width:0;
+}
+.section{
+
+    padding-left:7%;
+    padding-right:7%;
+    min-height: 40vh;
+}
+#home{
+    min-height:100vh;
+    background-image:url("background.svg");
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding-top:90px; /* فقط به اندازه هدر */
+}
+
+/* ================= before section home========*/
+
+.header{
+    position:fixed;
+    top:24px;
+    left:50%;
+    padding:5px 24px;
+    transform:translateX(-50%);
+    width:97%;
+    max-width:1424px;
+    display:flex;
+    flex-direction:row;
+    justify-content:space-between;
+    align-items:center;
+    background:rgba(4,25,44,.8);
+    backdrop-filter:blur(18px);
+    border:1px solid #1E2F3F;
+    border-radius:100px;
+    z-index:10000;
+    flex-wrap:nowrap; /* فقط برای جلوگیری از بهم ریختگی */
+}
+
+.header-right{
+    display:flex;
+    flex-direction:row;
+    align-items:center;
+    gap:16px;
+    position: relative;
+}
+.header-left{
+    direction:ltr;
+    display:flex;
+    flex-direction:row;
+    gap:16px;
+    height:36px;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    text-decoration:none;
+}
+
+.logo img{
+    width:80px;
+    height:auto;
+    display:block;
+    height:30px;
+}
+
+.menu{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    z-index:9999;
+
+}
+
+.menu a{
+    text-decoration:none;
+    color:#dbeafe;
+    padding:11px 16px;
+    border-radius:14px;
+    font-size:18px;
+    transition:.3s;
+    position:relative;
+}
+
+.menu a:hover{
+    color:#EC5504;
+}
+
+.menu a.active{
+    color:#EC5504;
+}
+
+.menu a.active::before{
+    content:"";
+    position:absolute;
+    top:-7px;
+    left:50%;
+    transform:translateX(-50%);
+    width:80%;
+    height:5px;
+    background:#EC5504;
+    border-radius:100px;
+}
+
+
+
+.login-button{
+    width:36px;
+    height:36px;
+    border-radius:100px;
+    display:block;
+}
+.login-button:hover{
+        transform:translateY(-2px) scale(1.03);
+}
+
+.login-button img{
+    width:36px;
+    height:36px;
+    top:3px;
+    left:3px;
+
+}
+
+.charge{
+    width:120px;
+    height:36px;
+    border-radius:100px;
+    border:#EC5504 solid 1px;
+    text-decoration:none;
+    color:#EC5504;
+    font-size:18px;
+    background-color:#FFFFFF;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-weight:bold;
+
+}
+.charge:hover{
+    transform:translateY(-2px) scale(1.03);
+
+}
+
+.phonenumber{
+    text-decoration:none;
+    color:white;
+    font-size:18px;
+    padding-bottom:7px;
+    left:2px;
+
+}
+.image-content{
+    width: 100%;
+    max-width: 800px;
+    margin: 10px auto;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:13px;
+    padding:24px 24px 32px;
+    background:#0000005E;
+    backdrop-filter:blur(10px);
+    border-radius:12px;
+    text-align:center;
+    animation: fadeUp 0.8s ease-out;
+}
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform: translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform: translateY(0);
+    }
+}
+
+h1{
+    width:100%;
+    max-width:933px;
+    font-size:60px;
+    color:#EC5504;
+
+
+
+    line-height:1.2;
+    text-align:center;
+    justify-content: center;
+
+}
+
+p{
+    width:100%;
+    max-width:650px;
+    font-weight:700;
+    font-size:35px;
+    line-height:1.5;
+    color:white;
+    justify-content: right;
+}
+
+
+
+
+.image-content p span{
+    display: inline;
+
+}
+
+
+
+.information{
+    text-decoration:none;
+    display:flex;
+    width:150px;
+    height:36px;
+    border-radius:100px;
+    padding:10px;
+    border:1px solid #EC5504;
+    background-color:white;
+    color:#EC5504;
+    font-weight:bold;
+    font-size:18px;
+    justify-content:center;
+    align-items:center;
+}
+
+
+.hamburger{
+    display:none;
+    font-size:26px;
+    background:none;
+    border:none;
+    color:white;
+    cursor:pointer;
+    z-index:10001;
+  
+}
+
+.phoneitems img{
+    width:24px;
+    height:24px;
+    position: relative;
+    top:7px;
+}
+
+
+
+/* ================= aboutus ================= */
+#aboutus{
+    background:#0F263A;
+    color:white;
+    padding-top:80px;
+
+
+}
+
+
+
+/* تیتر */
+.about-title{
+    text-align:center;
+    font-size:32px;
+    margin-bottom:12px;
+}
+
+/* کادر */
+.about-box{
+
+    max-width:838px;
+    min-height:216px;
+    margin:0 auto;
+    display:flex;
+    align-items:center;
+}
+
+/* ستون لوگو (25 درصد) */
+
+.about-logo{
+
+    flex:1;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    margin-top: 15px;
+}
+
+.about-logo img{
+
+    width:97px;
+    height:97px;
+
+}
+
+/* ستون متن (75 درصد) */
+
+.about-text{
+
+    flex:3;
+    font-size:18px;
+    line-height:2;
+    text-align:justify;
+    padding:10px 30px;
+}
+
+
+
+.truck-wrapper{
+    width:calc(100% + 14%);
+    margin-right:-7%;
+    margin-left:-7%;
+    overflow:hidden;
+
+
+}
+.truck{
+    width:100%;
+    display:block;
+    transform:translateY(-110px);
+
+}
+/*==============products=======*/
+#products{
+    background:#EC5504;
+    color:white;
+    padding-top:80px;
+    min-height: 110vh;
+}
+.products_title{
+    text-align:center;
+    font-size:30px;
+    margin-bottom:30px;
+
+}
+
+.colorblack{
+    background:#0F263A;
+  
+    width:100%;
+    max-width:1132px;
+
+
+    display:flex;
+    direction:ltr;
+    justify-content:space-between;
+    align-items:flex-start;
+    padding:40px;
+}
+
+.leftwrite{
+    direction:rtl;
+    text-align:right;
+}
+
+.slider-dots{
+    display:flex;
+    justify-content:flex-start;
+    gap:10px;
+    margin-bottom:20px;
+    direction: rtl;
+}
+
+.dot{
+    width:24px;
+    height:12px;
+    border:1px solid white;
+    border-radius:20px;
+    cursor:pointer;
+}
+
+.dot.active{
+    background:#EC5504;
+    border:none;
+
+}
+
+
+
+
+
+.picture2{
+    width:100%;
+    display: block;
+    position:relative;
+    right:-40px;
+
+
+
+
+}
+.check{
+    color: #FFD2BA;
+
+    font-size: 18px;
+}
+
+
+
+
+
+.leftwrite{
+    width:65%;
+    color:white;
+
+}
+
+h4{
+    line-height:45px;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 0%;
+    margin-bottom: 50px;
+    margin-top: 19px;
+
+
+}
+.paragraph1{
+    margin-bottom: 60px;
+    padding-left: 50px;
+    font-size: 18px;
+
+}
+
+.paragraph2{
+    color:#F8B29D;
+    margin-bottom: 15px;
+}
+.items{
+    font-size: 18px;
+    direction: ltr;
+    line-height: 2;
+}
+
+/*licenses============================*/
+
+
+
+#licenses{
+    background:#0F263A;
+    color:white;
+    padding-top:30px;
+    min-height: 70vh;
+}
+
+h5{
+    text-align: center;
+    font-size: 30px;
+}
+
+.license-card{
+    max-width:1100px;
+    margin:50px auto;
+    padding:40px;
+    direction:ltr;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-radius:16px;
+    position: relative;
+    top:-20px;
+}
+
+.license-icon{
+    width:25%;
+    text-align:center;
+
+}
+
+.license-icon img{
+    width:180px;
+
+
+
+
+
+}
+
+.license-btn{
+    display:inline-flex;
+    justify-content:center;
+    align-items:center;
+    width:140px;
+    height:40px;
+    margin-top:20px;
+    background:#EC5504;
+    color:white;
+    text-decoration:none;
+    border-radius:100px;
+  
+}
+
+.license-content{
+    width:50%;
+    text-align:right;
+    max-width:420px;
+    direction: rtl;
+    margin-right:0;
+    margin-left:auto;
+    position: relative;
+    transform:translateX(55px);
+
+}
+
+
+
+.license-content p{
+    max-width:none;
+    font-size:18px;
+    line-height:2;
+    margin-right:30px;
+}
+
+.license-logo{
+    width:25%;
+    text-align:center;
+
+}
+
+.license-logo img{
+    width:140px;
+ 
+}
+
+
+/*================contactus============*/        
+
+#contactus{background:#041627;
+           min-height: 100vh;
+           color:white;
+           padding:80px 7%;
+
+
+
+}
+.contactus_title{
+               color:white;
+               padding-top:30px;
+               text-align:center;
+               font-size: 30px;
+}
+
+
+
+.contactus_title{
+    text-align:center;
+    font-size:30px;
+    margin-bottom:40px;
+}
+
+.contact_container{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:30px;
+}
+
+.contact_text{
+    max-width:650px;
+    text-align:center;
+    line-height:2;
+    font-size:18px;
+    opacity:0.9;
+}
+
+/* کارت‌ها */
+.contact_cards{
+    display:flex;
+    gap:20px;
+    justify-content:center;
+    flex-wrap:wrap;
+}
+
+.contact_card{
+    width:220px;
+    background:#0F263A;
+    border:1px solid #1E2F3F;
+    border-radius:16px;
+    padding:20px;
+    text-align:center;
+    transition:0.3s;
+}
+
+
+
+.contact_card .icon{
+    font-size:28px;
+    margin-bottom:10px;
+}
+
+.contact_card .label{
+    font-size:14px;
+    color:#67D8EE;
+    margin-bottom:5px;
+
+}
+
+.contact_card .value{
+    font-size:16px;
+    font-weight:bold;
+    direction: ltr;
+}
+
+.line{
+    border:none;
+    height:0.5px;
+    background:#176676;
+    width:93%;
+    margin-top:70px;
+}
+.contact_form{
+    width:100%;
+    max-width:500px;   /* کنترل عرض فرم */
+    margin:0 auto;     /* 👈 وسط افقی */
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    justify-content:center;
+    align-items: stretch;/* input ها کشیده و مرتب */
+    margin-top: 20px;
+    gap:10px;
+    font-size: 12px;
+
+}
+
+.contact_form input,
+.contact_form textarea{
+    padding:10px;
+    border-radius:8px;
+    border:1px solid #04192C ;
+    outline:none;
+    font-family:inherit;
+    background-color: #1E2F3F;
+    direction: rtl;
+    border-radius: 10px;
+    color:#BEBEBE;
+    font-family: IranSans;
+  
+    
+}
+
+.contact_form input::placeholder,
+.contact_form textarea::placeholder{
+    font-size:16px;
+    color:#aaa;
+}
+.contact_form input{
+    max-width:372px;
+    height:45px;
+}
+
+.contact_form textarea{
+    max-width:372px;
+    height:180px;
+}
+.contact_form input:focus,
+.contact_form textarea:focus{
+    border:1px solid #96D0FF;   /* رنگ دلخواه */
+    outline:none;               /* حذف حاشیه پیش‌فرض مرورگر */
+}
+.postal_code{
+    width:min(220px, 100%);
+    height:48px;
+}
+.send{
+    width:150px;
+    height:36px;
+    background:#EC5504;
+    color:white;
+    border:none;
+    border-radius:100px;
+    font-size:20px;
+    font-weight:bold;
+    cursor:pointer;
+    margin-top:20px;
+    transition:.3s;
+    direction: ltr;
+     margin-right: 230px;
+
+}
+
+.send:hover{
+    transform:translateY(-2px);
+    background:#ff6a00;
+}
+footer{
+    width:100%;
+    margin-top:0px;
+    overflow: hidden;
+}
+
+footer img{
+    display:block;
+    width:100%;
+    height:auto;
+}
+
+
+
+
+
+
+
+/* ================= HERO BOX ================= */
+
+
+
+
+
+
+
+
+
+/* Tablet */
+@media (max-width:768px){
+
+ #home{
+    display:flex;
+    justify-content:center;
+    align-items:flex-start; /* به جای center */
+    padding-top:70px;
+    min-height:70vh;
+
+ }   
+
+
+
+ .header{ 
+          height:60px;
+          top:0px; 
+          left:0px; 
+          right:0px;
+          width:100%; 
+          max-width:none;
+          transform:none; 
+          border-radius:0; 
+          padding:12px 8px;
+         position:fixed;
+         color:#041627;
+
+
+
+ }
+        
+.menu{
+    position:absolute;
+     top:27px;
+      right:0;
+       left:0;
+        margin: 0;
+         height:350px; 
+         display:none;
+          flex-direction:column; 
+          background: #04192C;
+           border:1px solid #1E2F3F; 
+           border-radius:16px;
+            padding:12px;
+             z-index:99999;
+              width:auto;
+              gap:19px;
+              border-radius: 0px;
+              justify-content: center;
+ 
+
+
+
+  
+
+
+
+
+}
+
+.menu.open{ display:flex; } 
+
+
+    .hamburger{ 
+        display:block;
+         position:absolute;
+          right:16px; 
+          top:50%;
+           transform:translateY(-50%); 
+           font-size:26px;
+            background:none;
+             border:none; 
+             color:white;
+              cursor:pointer; 
+              z-index:10003;
+
+}
+.menu a{
+    width:100%;
+    text-align: center;
+}
+.menu a.active::before{
+    display:  none;
+
+}
+
+
+
+         .hamburger{ 
+            display:block; 
+            position:absolute;
+            right:16px;
+            top:50%; 
+            transform:translateY(-50%);
+            font-size:26px; 
+            background:none;
+            border:none;
+            color:white; 
+            cursor:pointer;
+            z-index:10003; 
+            transition: 0.3s;
+            } 
+
+
+
+
+            .header-left{ 
+            position:absolute; 
+            left:16px;
+             top:50%; 
+             transform:translateY(-50%); } 
+
+            
+             .header-right{ 
+                position: relative;
+                width:100% } 
+
+
+            .logo{
+                position: absolute;
+                left:50%;
+                transform: translateX(-50%);
+                
+            }
+        .phonenumber{
+            display: none;
+        }
+        .charge{
+            display: none;
+        }
+        .phoneitems img{
+            display: none;
+        }
+        .image-content{
+            
+            margin-left: 5px;
+            margin-right: 5px;
+            width: 100%;
+            max-width:384px;
+            max-height: 280px;
+            margin: 0 auto;
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+            justify-content:center;
+            gap:13px;
+            padding:24px 24px 32px;
+            margin-top: 30px;
+            background: rgba(26, 21, 21, 0.1);
+            border-radius:12px;
+            text-align:center;
+            animation: fadeUp 0.8s ease-out;
+ 
+
+
+
+
+}
+
+
+        h1{
+    font-size:32px ;
+    font-weight:950;
+    line-height:100%;
+    white-space:nowrap;
+    text-align:center;
+    display: block;
+        
+    }
+
+        
+
+
+
+
+
+
+p{
+    font-size:24px;
+    font-weight:700;
+    line-height:1;
+    text-align:center;
+    margin-top: 12px;
+}
+
+
+/*aboutus=======================*/
+/* about us mobile */
+
+.about-box{
+    flex-direction:column;
+    align-items:center;
+}
+
+.about-logo{
+    margin-bottom:20px;
+}
+
+.about-text{
+    flex:none;
+    width:100%;
+    padding:0;
+    text-align:justify;
+}
+
+/*products==============*/
+    #products{
+        min-height: auto;
+        padding-top:60px;
+        padding-bottom:60px;
+    }
+
+
+
+.colorblack{
+
+  
+    height:auto;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:24px 18px;
+
+}
+
+
+
+h4{
+    font-size:30px;
+    line-height:1.4;
+    text-align:center;
+    margin-bottom:25px;
+}
+.paragraph1{
+    padding:0;
+    margin-bottom:30px;
+    text-align:justify;
+}
+
+.items{
+    direction:rtl;
+    text-align:right;
+}
+
+.items{
+    direction: ltr;
+}
+
+
+
+.pictureright{
+    order:1;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+
+.slider-dots{
+    justify-content:center;
+    margin-bottom:18px;
+}
+
+.picture2{
+    width:220px;
+    right:0;
+    position:static;
+}
+
+.leftwrite{
+    order:2;
+    width:100%;
+    margin-top:20px;
+}
+
+
+/* ===== licenses mobile ===== */
+
+
+.license-card{
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+    direction: rtl;
+}
+
+.license-logo{
+    width:100%;
+    order:1;
+}
+
+.license-content{
+    width:100%;
+    order:2;
+    transform:none;
+    margin:0;
+    text-align:center;
+}
+
+.license-content p{
+    margin:0;
+    text-align:center;
+}
+
+.license-icon{
+    width:100%;
+    order:3;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:16px;
+}
+
+.license-icon img{
+    width:120px;
+    margin:0;
+}
+
+.license-btn{
+    margin:0;
+}
+/*contactus===========*/
+.send{
+    margin-right:auto;
+    margin-left: 0;
+    width:100%;
+    text-align: center;
+
+    
+}
+
+    
+
+  
+    }
+</style>
+</head>
+
+<body>
+
+<header class="header">
+
+    <div class="header-right">
+
+        <a href="#home" class="logo">
+            <img src="Logo 3.svg">
+        </a>
+
+<button class="hamburger" id="hamburger">
+    <span class="icon">☰</span>
+</button>
+
+        <nav class="menu" id="menu">
+            <a href="#home" class="active">خانه</a>
+            <a href="#aboutus">درباره ما</a>
+            <a href="#products">محصولات</a>
+            <a href="#licenses">مجوز ها</a>
+            <a href="#contactus">تماس با ما</a>
+        </nav>
+
+    </div>
+
+    <div class="header-left">
+        <a href="#" class="login-button">
+            <img src="Login Button.svg">
+        </a>
+
+        <a href="#" class="charge">شارژ ردیاب</a>
+        <div class="phoneitems">
+
+
+        <img src="Vector.svg">
+
+        <a href="tel:02177294854" class="phonenumber">۰۲۱-۷۷۲۹۴۸۵۴</a>
+        </div>
+    </div>
+
+    
+    
+
+</header>
+
+<section class="section" id="home">
+        <div class="image-content">
+        <h1>نبض ناوگان، روی نقشه</h1>
+        <p>
+    کاریار ابزار ردیابی لحظه‌ای خودروها،
+    <span class="nowrap">کنترل مسیرها</span>
+    و مدیریت هوشمند حمل‌ونقل
+</p>
+        <a href="#" class="information">اطلاعات بیشتر</a>
+    </div>
+
+
+
+</section>
+
+
+<section class="section" id="aboutus">
+
+    <h2 class="about-title">درباره ما</h2>
+
+    <div class="about-box">
+
+        <div class="about-logo">
+            <img src="Logo 3.svg" alt="">
+        </div>
+
+        <div class="about-text">
+            شرکت کاریار پردازان بهین سیستم در سال ۱۳۸۹ با هدف ارائه
+            راهکارهای نرم‌افزاری برای صنعت خودرو و قطعه‌سازی تأسیس شد.
+            این شرکت ابتدا با توسعه سیستم‌های یکپارچه مدیریت (MIS)
+            فعالیت خود را آغاز کرد و سپس با ورود به حوزه لجستیک و
+            ردیابی، از فناوری‌های IoT و مدل Just in Time برای افزایش
+            بهره‌وری استفاده نمود.
+
+            <br><br>
+
+            در ادامه و با توجه به نیاز بازار حمل‌ونقل و مدیریت ناوگان،
+            این شرکت از سال ۱۳۹۹ ارائه راهکارهای تخصصی سخت‌افزاری،
+            نرم‌افزاری و خدمات مرتبط با ردیابی و مدیریت ناوگان را به
+            صورت ویژه توسعه داد.
+        </div>
+
+
+    </div>
+    <div class="truck-wrapper">
+    <img class="truck" src="photo5.svg">
+</div>
+
+
+</section>
+
+
+
+
+
+
+<section class="section" id="products">
+
+<div class="products_title">محصولات</div>
+<div class="colorblack">
+
+    <div class="leftwrite">
+        <h4>سامانه ردیابی حمل‌ونقل بین‌الملل (FMS)</h4>
+        <div class="paragraphwriting">
+            <div class="paragraph1">سامانه FMS یک راهکار مدیریت ناوگان مبتنی بر فناوری GPS و GPRS است که امکان ردیابی آنلاین وسایل نقلیه و نظارت بر اطلاعاتی مانند موقعیت خودرو، مسیر حرکت، سرعت، مسافت طی‌شده و وضعیت سنسورها را فراهم می‌کند. این سامانه مطابق با الزامات سازمان راهداری و استانداردهای بین‌المللی حمل‌ونقل مانند AETR و کارنه تیر طراحی شده و دارای مجوز رسمی از سازمان راهداری و حمل‌ونقل جاده‌ای است. FMS برای شرکت‌های حمل‌ونقل بین‌المللی، مالکان و رانندگان خودروهای ترانزیتی قابل استفاده است.</div>
+            <div class="paragraph2">امکانات اصلی:</div>
+            <div class="items">
+                <div>ردیابی آنلاین ناوگان روی   <span class="check">✔</span></div>
+                <div>ارسال اطلاعات موقعیت و زمان رانندگی استانداردهای بین‌المللی <span class="check">✔</span></div>
+                <div>گزارش‌ گیری از مسیرها و توقف‌ها در بازه‌های زمانی مختلف <span class="check">✔</span></div>
+                <div>ارسال تنظیمات و پیام به ردیاب <span class="check">✔</span></div>
+
+
+        </div>
+        </div>
+  </div>
+
+
+    <div class="pictureright">
+        
+<div class="slider-dots">
+    <span class="dot active"></span>
+    <span class="dot"></span>
+    <span class="dot"></span>
+    <span class="dot"></span>
+</div>
+
+
+<img class="picture2" src="pictureproducts1.svg">
+    </div>
+
+</div>
+
+</section>
+
+<section class="section" id="licenses">
+
+
+    <h5>مجوزها</h5>
+
+    <div class="license-card">
+
+        <div class="license-icon">
+            <img src="see_license.svg" alt="">
+            <a href="license1.pdf"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="license-btn">
+   مشاهده مجوز
+</a>
+        </div>
+
+        <div class="license-content">
+            <p>
+                مجوز خدمات شرکت کاریار پردازان بهین سیستم،
+                جهت ارائه خدمات سامانه نظارت برخط(آنلاین) ناوگان
+                بین‌المللی که از سازمان راهداری و حمل و نقل
+                جاده‌ای اخذ شده است.
+            </p>
+        </div>
+
+        <div class="license-logo">
+            <img src="license.svg" alt="">
+        </div>
+
+    </div>
+
+</section>
+<section class="section" id="contactus">
+    <div class="contactus_title">تماس با ما</div>
+
+    <div class="contact_container">
+
+        <p class="contact_text">
+            با این شماره‌ها می‌توانید با ما تماس بگیرید و یا پیام خود را از طریق فرم زیر برایمان ارسال کنید.
+            تیم پشتیبانی در اولین فرصت به درخواست شما رسیدگی خواهد کرد.
+        </p>
+
+        <div class="contact_cards">
+
+            <div class="contact_card">
+                <img class="icon"  src="phone2.svg"><img>
+                <div class="label">پشتیبانی</div>
+                <div class="value">021-77294854</div>
+            </div>
+
+            <div class="contact_card">
+                <img class="icon"  src="whatsapp2.svg"><img>
+                <div class="label">واتساپ</div>
+                <div class="value">0991 241 0451</div>
+            </div>
+
+            <div class="contact_card">
+                <img class="icon"  src="printer2.svg"></img>
+                <div class="label">ایمیل</div>
+                <div class="value">76702912-021</div>
+            </div>
+
+        </div>
+
+    </div>
+    <hr class="line">
+        <form  Class="contact_form">
+        <input type="text" placeholder="نام و نام خانوادگی">
+        <input type="tel" placeholder="شماره تماس">
+        <textarea rows="5" placeholder="پیام"></textarea>
+        <input type="text"
+       inputmode="numeric"
+       pattern="[0-9]*"
+       class="postal_code"
+       placeholder="کد امنیتی">
+    
+
+    
+    <button type="submit" class="send">ارسال</button>
+    </form>
+    </section>
+    <footer>
+        <img src="footer.png">
+    </footer>
+
+
+
+
+
+
+
+<script>
+const hamburger = document.getElementById("hamburger"); 
+const menu = document.getElementById("menu"); 
+const icon = document.querySelector(".hamburger .icon");
+
+hamburger.addEventListener("click", () => { 
+    menu.classList.toggle("open"); 
+    hamburger.classList.toggle("open");
+
+    if (hamburger.classList.contains("open")) {
+        icon.textContent = "✕";
+    } else {
+        icon.textContent = "☰";
+    }
+});
+const sections = document.querySelectorAll("section");
+const navLinks = document.querySelectorAll(".menu a");
+navLinks.forEach(link => {
+
+    link.addEventListener("click", () => {
+
+        menu.classList.remove("open");
+        hamburger.classList.remove("open");
+
+        icon.textContent = "☰";
+
+    });
+
+});
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if(entry.isIntersecting){
+            const id = entry.target.id;
+
+            navLinks.forEach(link => {
+                link.classList.remove("active");
+                if(link.getAttribute("href") === "#" + id){
+                    link.classList.add("active");
+                }
+            });
+        }
+    });
+}, {rootMargin:"-40% 0px -40% 0px"});
+
+sections.forEach(sec => observer.observe(sec));
+</script>
+
+</body>
+</html>
